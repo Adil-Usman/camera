@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Camera</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        text-align: center;
+        padding: 50px;
+      }
+      video {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+        border: 2px solid #4caf50;
+        margin-top: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+        border: none;
+        background: #4caf50;
+        color: white;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>User Camera Section</h2>
+    <p>Click below to start your camera.</p>
+    <br />
+    <button onclick="startUserCamera()">Start My Camera</button>
+    <br /><br />
+    <video id="userCamera" autoplay></video>
+    <br />
+    <a href="index.html"> Go to the Admin Panel</a>
+
+    <script>
+      async function startUserCamera() {
+        const video = document.getElementById("userCamera");
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+          });
+          video.srcObject = stream;
+        } catch (err) {
+          alert("Camera access denied or not available.");
+          console.error(err);
+        }
+      }
+    </script>
+  </body>
+</html>
